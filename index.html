@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0E14" />
+  <meta name="description" content="RAW FITNESS Gym in Manjari Budruk, Pune. Premium strength training, CrossFit, yoga, sauna and nutrition coaching. Claim your free 1-day trial." />
+  <title>RAW FITNESS | Manjari Budruk, Pune</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --black: #0B0E14;
+      --slate: #161A23;
+      --slate-2: #202532;
+      --red: #E50914;
+      --flame: #FF1E27;
+      --white: #FFFFFF;
+      --muted: #A0AEC0;
+      --green: #25D366;
+      --line: rgba(255,255,255,.11);
+      --heading: 'Barlow Condensed', Impact, sans-serif;
+      --body: 'DM Sans', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--black);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; border: 0; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--red); color: white; }
+
+    .noise {
+      position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    }
+    .container { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: #ff6970;
+      text-transform: uppercase; font-size: 11px; letter-spacing: 2.2px; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--red); }
+    .display {
+      font-family: var(--heading); text-transform: uppercase; line-height: .86;
+      letter-spacing: -.8px; margin: 13px 0 16px; font-weight: 900;
+    }
+    .section { padding: 105px 0; position: relative; }
+    .section-heading { max-width: 590px; }
+    .section-heading .display { font-size: clamp(46px, 6vw, 76px); }
+    .section-heading p { color: var(--muted); margin: 0; font-size: 16px; line-height: 1.75; }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 30; height: 76px;
+      border-bottom: 1px solid transparent; transition: .3s ease;
+    }
+    header.scrolled {
+      background: rgba(11,14,20,.8); border-color: var(--line);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--heading); font-size: 26px; letter-spacing: .4px; font-weight: 900; }
+    .brand-mark {
+      background: var(--red); width: 31px; height: 31px; display: grid; place-items: center;
+      transform: skewX(-12deg); font-size: 18px; box-shadow: 0 0 22px rgba(229,9,20,.35);
+    }
+    .brand-mark span { transform: skewX(12deg); }
+    .brand b { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: 13px; font-weight: 600; color: #d4d8e0; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta, .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      background: var(--red); color: white; padding: 13px 20px; font-size: 12px;
+      letter-spacing: .65px; text-transform: uppercase; font-weight: 700; transition: .25s ease;
+      clip-path: polygon(0 0,100% 0,94% 100%,0 100%);
+    }
+    .nav-cta:hover, .button.red:hover { background: var(--flame); transform: translateY(-2px); box-shadow: 0 11px 28px rgba(229,9,20,.28); }
+    .mobile-toggle { display: none; color: white; background: transparent; font-size: 25px; padding: 5px; }
+
+    /* Hero */
+    .hero {
+      min-height: 800px; padding: 150px 0 55px; position: relative; display: flex; align-items: center;
+      overflow: hidden; isolation: isolate;
+      background: linear-gradient(90deg, #0b0e14 12%, rgba(11,14,20,.87) 42%, rgba(11,14,20,.21) 100%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1800&q=88') center/cover;
+      animation: slowZoom 14s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, #0B0E14 4%, rgba(11,14,20,.83) 42%, rgba(11,14,20,.22) 100%), linear-gradient(0deg, #0B0E14 0%, transparent 35%);
+    }
+    @keyframes slowZoom { to { transform: scale(1.06); } }
+    .hero-content { max-width: 685px; }
+    .hero h1 { font-size: clamp(67px, 9vw, 116px); }
+    .hero h1 em { color: var(--red); font-style: normal; }
+    .hero-copy { max-width: 510px; font-size: 17px; color: #ccd1dc; line-height: 1.7; margin: 0 0 27px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { padding: 17px 24px; font-size: 12px; }
+    .button.outline { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.36); clip-path: none; }
+    .button.outline:hover { background: white; color: var(--black); }
+    .button.whatsapp { background: var(--green); color: #07130b; clip-path: none; }
+    .button.whatsapp:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(37,211,102,.25); }
+    .hero-bottom { position: absolute; bottom: 30px; left: 0; right: 0; }
+    .trust-row { display: flex; align-items: center; gap: 22px; font-size: 12px; color: #c2c9d3; }
+    .avatar-stack { display: flex; }
+    .avatar-stack span {
+      width: 29px; height: 29px; border-radius: 50%; border: 2px solid var(--black); margin-right: -9px;
+      background-size: cover; background-position: center;
+    }
+    .rating strong { display: block; color: white; font-size: 13px; }
+    .rating small { color: var(--muted); }
+    .stars { color: #ffc62b; letter-spacing: 1px; }
+
+    /* Strip */
+    .ticker { overflow: hidden; background: var(--red); padding: 14px 0; white-space: nowrap; transform: rotate(-1deg) scale(1.03); position: relative; z-index: 2; }
+    .ticker-track { display: inline-block; animation: ticker 25s linear infinite; font-family: var(--heading); font-size: 22px; letter-spacing: 1.5px; }
+    .ticker span { margin: 0 22px; color: white; }
+    .ticker i { color: #1c0506; font-style: normal; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* Stats */
+    .stats { padding: 0 0 25px; margin-top: -28px; position: relative; z-index: 3; }
+    .stats-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; background: var(--slate); border: 1px solid var(--line); box-shadow: 0 17px 45px rgba(0,0,0,.28); }
+    .stat { padding: 28px 26px; border-right: 1px solid var(--line); }
+    .stat:last-child { border: 0; }
+    .stat-number { font-family: var(--heading); font-size: 38px; line-height: 1; color: white; }
+    .stat-number span { color: var(--red); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+    /* Amenities */
+    .amenity-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 43px; }
+    .amenity {
+      background: var(--slate); border: 1px solid var(--line); padding: 27px 22px; min-height: 210px;
+      position: relative; overflow: hidden; transition: .3s;
+    }
+    .amenity:hover { transform: translateY(-7px); border-color: rgba(229,9,20,.55); box-shadow: 0 20px 34px rgba(0,0,0,.28); }
+    .amenity::after { content: attr(data-number); color: rgba(255,255,255,.035); font-family: var(--heading); font-size: 110px; line-height: 1; position: absolute; right: -5px; bottom: -14px; font-weight: 900; }
+    .amenity-icon { color: var(--red); font-size: 29px; height: 46px; }
+    .amenity h3 { font-family: var(--heading); font-size: 26px; margin: 10px 0 8px; letter-spacing: .25px; text-transform: uppercase; }
+    .amenity p { color: var(--muted); font-size: 13px; line-height: 1.55; margin: 0; }
+
+    /* Gallery */
+    .gallery-section { background: #0e1118; }
+    .gallery-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 42px; }
+    .gallery-head .section-heading { max-width: 620px; }
+    .gallery { display: grid; grid-template-columns: 1.25fr .75fr .75fr; grid-template-rows: 225px 225px; gap: 13px; }
+    .gallery-item { min-height: 0; position: relative; overflow: hidden; cursor: pointer; background: var(--slate); }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent 60%); }
+    .gallery-tag { position: absolute; z-index: 1; bottom: 15px; left: 16px; font-family: var(--heading); font-size: 19px; text-transform: uppercase; letter-spacing: .5px; }
+    .gallery-zoom { position: absolute; z-index: 2; top: 14px; right: 14px; width: 35px; height: 35px; display: grid; place-items: center; background: rgba(0,0,0,.55); opacity: 0; transition: .25s; font-size: 18px; }
+    .gallery-item:hover .gallery-zoom { opacity: 1; }
+
+    /* Trial */
+    .trial { padding: 95px 0; background: radial-gradient(circle at 20% 50%, rgba(229,9,20,.22), transparent 34%), var(--black); }
+    .trial-box {
+      display: grid; grid-template-columns: 1.05fr .95fr; background: var(--slate); border: 1px solid rgba(255,255,255,.12);
+      overflow: hidden; box-shadow: 0 25px 55px rgba(0,0,0,.35);
+    }
+    .trial-copy { padding: 58px; background: linear-gradient(130deg, #251117, var(--slate) 70%); }
+    .trial-copy .display { font-size: clamp(50px, 5vw, 70px); }
+    .trial-copy p { color: #c0c5cf; line-height: 1.7; max-width: 470px; }
+    .perks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 11px; color: #e0e3e9; font-size: 14px; }
+    .perks li::before { content: "✓"; color: var(--red); font-weight: 900; margin-right: 10px; }
+    .trial-form { padding: 45px; display: flex; flex-direction: column; justify-content: center; }
+    .trial-form h3 { font-family: var(--heading); font-size: 32px; text-transform: uppercase; margin: 0 0 6px; }
+    .trial-form > p { font-size: 13px; color: var(--muted); margin: 0 0 21px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 10px; color: #b8bfcb; margin-bottom: 6px; letter-spacing: 1px; font-weight: 700; text-transform: uppercase; }
+    .field input, .field select {
+      width: 100%; outline: 0; color: white; background: #0e1118; border: 1px solid #353b49;
+      padding: 13px 14px; transition: .2s; border-radius: 0;
+    }
+    .field input:focus, .field select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(229,9,20,.1); }
+    .field select option { background: #161a23; }
+    .trial-form .button { width: 100%; margin-top: 5px; clip-path: none; }
+    .form-note { color: #717988; font-size: 10px; text-align: center; margin: 12px 0 0; }
+
+    /* Location */
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: stretch; }
+    .location-card { background: var(--slate); padding: 38px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .location-card h3 { font-family: var(--heading); font-size: 34px; text-transform: uppercase; margin: 12px 0 14px; }
+    .contact-item { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .contact-item .contact-icon { width: 34px; color: var(--red); font-size: 21px; }
+    .contact-item small { display: block; color: var(--muted); text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+    .contact-item strong { font-size: 14px; line-height: 1.45; }
+    .map-wrap { position: relative; min-height: 375px; overflow: hidden; background: #20242a; }
+    .map-wrap iframe { width: 100%; height: 100%; min-height: 375px; border: 0; filter: grayscale(1) invert(.88) contrast(1.18) brightness(.7); }
+    .map-pin {
+      position: absolute; bottom: 18px; left: 18px; right: 18px; background: #161a23; padding: 15px; border-left: 3px solid var(--red);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 10px 25px rgba(0,0,0,.4);
+    }
+    .map-pin span { font-size: 12px; color: #d7dbe3; line-height: 1.4; }
+    .map-pin a { color: var(--red); white-space: nowrap; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 35px 0 95px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-inner p { color: #747c89; font-size: 12px; margin: 0; }
+    .socials { display: flex; gap: 8px; }
+    .socials a { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid var(--line); font-size: 13px; font-weight: 700; transition: .2s; }
+    .socials a:hover { background: var(--red); border-color: var(--red); }
+
+    /* Floating */
+    .float-whatsapp {
+      position: fixed; right: 24px; bottom: 24px; z-index: 19; width: 56px; height: 56px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--green); color: #06150a; font-size: 28px;
+      box-shadow: 0 7px 26px rgba(37,211,102,.35); transition: .25s;
+    }
+    .float-whatsapp:hover { transform: scale(1.1); }
+    .float-whatsapp::before { content: ""; position: absolute; inset: -6px; border: 1px solid rgba(37,211,102,.4); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { transform: scale(1.18); opacity: 0; } }
+    .mobile-bar { display: none; }
+
+    /* Modal */
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.94); padding: 30px; display: none; place-items: center; }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: min(100%, 1000px); max-height: 82vh; object-fit: contain; }
+    .lightbox button { position: absolute; top: 20px; right: 22px; color: white; background: transparent; font-size: 35px; }
+    .lightbox p { margin: 12px 0 0; color: white; font-family: var(--heading); font-size: 22px; text-transform: uppercase; }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        position: fixed; left: 0; top: 76px; width: 100%; height: calc(100vh - 76px); background: #0b0e14;
+        display: flex; flex-direction: column; justify-content: center; gap: 28px; font-family: var(--heading); font-size: 29px; text-transform: uppercase;
+        transform: translateX(100%); transition: transform .35s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links .nav-cta { font-family: var(--body); font-size: 12px; }
+      .mobile-toggle { display: block; }
+      .hero { min-height: 730px; padding-top: 120px; background: linear-gradient(90deg, rgba(11,14,20,.94), rgba(11,14,20,.58)); }
+      .hero::after { background: linear-gradient(90deg, rgba(11,14,20,.93), rgba(11,14,20,.53)), linear-gradient(0deg, #0B0E14, transparent 38%); }
+      .hero-bottom { bottom: 19px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 20px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .amenity-grid { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 170px 170px; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: auto; }
+      .trial-box, .location-grid { grid-template-columns: 1fr; }
+      .trial-copy, .trial-form { padding: 38px 27px; }
+      .map-wrap { min-height: 330px; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .section { padding: 75px 0; }
+      .brand { font-size: 23px; }
+      .hero h1 { font-size: 64px; }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .button { width: 100%; }
+      .trust-row { gap: 14px; }
+      .stats { margin-top: -15px; }
+      .stat-number { font-size: 32px; }
+      .amenity-grid { grid-template-columns: 1fr; gap: 11px; margin-top: 30px; }
+      .amenity { min-height: 165px; }
+      .gallery-head { display: block; }
+      .gallery-head .button { width: auto; margin-top: 20px; }
+      .gallery { grid-template-rows: 190px 130px 130px; gap: 8px; }
+      .map-pin { padding: 11px; }
+      .location-card { padding: 27px 21px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .float-whatsapp { display: none; }
+      .mobile-bar {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #343a45; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+        box-shadow: 0 -8px 25px rgba(0,0,0,.28);
+      }
+      .mobile-bar a { background: #131720; padding: 14px 8px; text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
+      .mobile-bar a:last-child { background: var(--green); color: #06150a; }
+      footer { padding-bottom: 75px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header id="header">
+    <nav class="nav container">
+      <a href="#home" class="brand" aria-label="RAW Fitness home">
+        <span class="brand-mark"><span>R</span></span> RAW <b>FITNESS</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#amenities">The Facility</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Find Us</a>
+        <a class="nav-cta" href="https://wa.me/918698555355?text=Hi%20RAW%20FITNESS%2C%20I%20want%20to%20claim%20my%20FREE%201-Day%20Trial%20Pass." target="_blank" rel="noopener">Claim Free Trial →</a>
+      </div>
+      <button class="mobile-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="eyebrow">Manjari Budruk's Training Ground</span>
+        <h1 class="display">Built for the<br><em>Unstoppable.</em></h1>
+        <p class="hero-copy">No excuses. No average. Train harder with world-class equipment, expert coaching and a community that moves with purpose.</p>
+        <div class="hero-actions">
+          <a class="button red" href="#trial">Get Your Free 1-Day Pass <span>→</span></a>
+          <a class="button outline" href="tel:+918698555355">☎ Call: 86985 55355</a>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="container trust-row">
+          <div class="avatar-stack" aria-hidden="true">
+            <span style="background-image:url('https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=100&q=70')"></span>
+            <span style="background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=70')"></span>
+            <span style="background-image:url('https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=100&q=70')"></span>
+          </div>
+          <div class="rating"><strong><span class="stars">★★★★★</span> 4.8 / 5 Rating</strong><small>Loved by Manjari's fitness community</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>NO EXCUSES <i>✦</i></span><span>TRAIN RAW <i>✦</i></span><span>STRONGER EVERY DAY <i>✦</i></span><span>YOUR LIMIT IS A LIE <i>✦</i></span>
+        <span>NO EXCUSES <i>✦</i></span><span>TRAIN RAW <i>✦</i></span><span>STRONGER EVERY DAY <i>✦</i></span><span>YOUR LIMIT IS A LIE <i>✦</i></span>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-number">01 <span>DAY</span></div><div class="stat-label">Free trial. Zero commitment.</div></div>
+          <div class="stat"><div class="stat-number">10:30 <span>PM</span></div><div class="stat-label">Open late for your hustle</div></div>
+          <div class="stat"><div class="stat-number">4 <span>ZONE</span></div><div class="stat-label">Specialised training spaces</div></div>
+          <div class="stat"><div class="stat-number">100<span>%</span></div><div class="stat-label">Focused on your progress</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="amenities">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">More Than A Gym</span>
+          <h2 class="display">Everything You Need.<br><span style="color:var(--red)">Nothing You Don't.</span></h2>
+          <p>Every square foot at RAW FITNESS is designed to make your training count. Show up, lock in and leave stronger.</p>
+        </div>
+        <div class="amenity-grid">
+          <article class="amenity" data-number="01">
+            <div class="amenity-icon">♨</div>
+            <h3>In-House Sauna</h3>
+            <p>Recover deeper. Relax sore muscles and reset after a hard-earned session.</p>
+          </article>
+          <article class="amenity" data-number="02">
+            <div class="amenity-icon">⚡</div>
+            <h3>CrossFit Deck</h3>
+            <p>Push pace, power and endurance in a dedicated high-intensity training zone.</p>
+          </article>
+          <article class="amenity" data-number="03">
+            <div class="amenity-icon">◉</div>
+            <h3>Yoga Studio</h3>
+            <p>Build mobility, balance and a stronger mind in our focused yoga space.</p>
+          </article>
+          <article class="amenity" data-number="04">
+            <div class="amenity-icon">✚</div>
+            <h3>Nutrition Consulting</h3>
+            <p>Get practical nutrition guidance that makes your gym effort work harder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-head">
+          <div class="section-heading">
+            <span class="eyebrow">The RAW Floor</span>
+            <h2 class="display">Walk Into<br><span style="color:var(--red)">Your Stronger Self.</span></h2>
+          </div>
+          <a class="button outline" href="https://wa.me/918698555355?text=Hi%20RAW%20FITNESS%2C%20I%20would%20like%20to%20visit%20the%20gym." target="_blank" rel="noopener">Book A Walk-In Visit →</a>
+        </div>
+        <div class="gallery">
+          <div class="gallery-item" data-caption="The Strength Floor">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85" alt="Modern gym strength floor" />
+            <span class="gallery-tag">The Strength Floor</span><span class="gallery-zoom">↗</span>
+          </div>
+          <div class="gallery-item" data-caption="Free Weight Zone">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85" alt="Gym free weights" />
+            <span class="gallery-tag">Free Weight Zone</span><span class="gallery-zoom">↗</span>
+          </div>
+          <div class="gallery-item" data-caption="Functional Training">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85" alt="Functional gym training" />
+            <span class="gallery-tag">Functional Training</span><span class="gallery-zoom">↗</span>
+          </div>
+          <div class="gallery-item" data-caption="Train With Purpose">
+            <img src="https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?auto=format&fit=crop&w=700&q=85" alt="Weightlifting training area" />
+            <span class="gallery-tag">Train With Purpose</span><span class="gallery-zoom">↗</span>
+          </div>
+          <div class="gallery-item" data-caption="Cardio That Delivers">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=700&q=85" alt="Cardio machines in gym" />
+            <span class="gallery-tag">Cardio Zone</span><span class="gallery-zoom">↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trial" id="trial">
+      <div class="container">
+        <div class="trial-box">
+          <div class="trial-copy">
+            <span class="eyebrow">Your First Rep Starts Here</span>
+            <h2 class="display">Claim Your<br><span style="color:var(--red)">Free 1-Day</span> Pass.</h2>
+            <p>Experience RAW FITNESS on us. Fill in your details and we'll send your trial pass directly on WhatsApp. No payment. No pressure.</p>
+            <ul class="perks">
+              <li>Full access to gym floor & equipment</li>
+              <li>Explore CrossFit, yoga and recovery zones</li>
+              <li>Quick facility orientation from our team</li>
+            </ul>
+          </div>
+          <form class="trial-form" id="trialForm">
+            <h3>Let's Get You In.</h3>
+            <p>It takes less than 30 seconds.</p>
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="field">
+              <label for="phone">WhatsApp Number</label>
+              <input id="phone" type="tel" inputmode="numeric" placeholder="Your 10-digit mobile number" required />
+            </div>
+            <div class="field">
+              <label for="goal">Your Primary Goal</label>
+              <select id="goal" required>
+                <option value="" disabled selected>Select your goal</option>
+                <option>Weight Loss</option>
+                <option>Muscle Building</option>
+                <option>Strength & Fitness</option>
+                <option>CrossFit Training</option>
+                <option>General Wellness</option>
+              </select>
+            </div>
+            <button class="button whatsapp" type="submit">💬 Send My Free Pass Request</button>
+            <p class="form-note">You will be redirected to WhatsApp to confirm your trial.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-card">
+            <span class="eyebrow">Come Train With Us</span>
+            <h3>Find RAW<br><span style="color:var(--red)">Fitness.</span></h3>
+            <div class="contact-item">
+              <div class="contact-icon">⌖</div>
+              <div><small>Our Location</small><strong>Mandir, Zed Corner, Manjari-Keshavnagar Road,<br>Opp. Mhasoba Wasti, Manjari Budruk, Pune</strong></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">◷</div>
+              <div><small>Operating Hours</small><strong>Open daily · Until 10:30 PM</strong></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">☎</div>
+              <div><small>Call or WhatsApp</small><strong><a href="tel:+918698555355">+91 86985 55355</a></strong></div>
+            </div>
+            <div style="margin-top:auto;padding-top:23px">
+              <a class="button red" href="https://www.google.com/maps/dir/?api=1&destination=Mandir%2C+Zed+Corner%2C+Manjari-Keshavnagar+Road%2C+opposite+Mhasoba+Wasti%2C+Manjari+Budruk%2C+Pune%2C+Maharashtra" target="_blank" rel="noopener">Get Directions ↗</a>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <iframe title="RAW FITNESS location map" loading="lazy" src="https://www.google.com/maps?q=Manjari%20Budruk%2C%20Pune&z=15&output=embed"></iframe>
+            <div class="map-pin">
+              <span><strong style="color:#fff">RAW FITNESS GYM</strong><br>Manjari Budruk, Pune</span>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Mandir%2C+Zed+Corner%2C+Manjari-Keshavnagar+Road%2C+opposite+Mhasoba+Wasti%2C+Manjari+Budruk%2C+Pune%2C+Maharashtra" target="_blank" rel="noopener">Navigate ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="#home" class="brand"><span class="brand-mark"><span>R</span></span> RAW <b>FITNESS</b></a>
+      <p>© 2025 RAW FITNESS GYM · Manjari Budruk, Pune · Built for the unstoppable.</p>
+      <div class="socials">
+        <a href="https://wa.me/918698555355?text=Hi%20RAW%20FITNESS%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+        <a href="tel:+918698555355" aria-label="Call RAW Fitness">☎</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="float-whatsapp" href="https://wa.me/918698555355?text=Hi%20RAW%20FITNESS%2C%20I%20want%20to%20know%20more%20about%20membership." target="_blank" rel="noopener" aria-label="Chat with RAW FITNESS on WhatsApp">◔</a>
+  <div class="mobile-bar">
+    <a href="tel:+918698555355">☎ Call Now</a>
+    <a href="https://wa.me/918698555355?text=Hi%20RAW%20FITNESS%2C%20I%20want%20to%20claim%20my%20FREE%201-Day%20Trial%20Pass." target="_blank" rel="noopener">◔ WhatsApp Us</a>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gym photo preview">
+    <button id="closeLightbox" aria-label="Close photo preview">×</button>
+    <div><img id="lightboxImage" src="" alt="" /><p id="lightboxCaption"></p></div>
+  </div>
+
+  <script>
+    const header = document.getElementById('header');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      document.body.classList.toggle('menu-open', isOpen);
+      menuToggle.textContent = isOpen ? '×' : '☰';
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.getElementById('trialForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const goal = document.getElementById('goal').value;
+      const message = `Hi RAW FITNESS! My name is ${name}. I want to claim my FREE 1-Day Trial Pass.%0A%0AWhatsApp Number: ${phone}%0AFitness Goal: ${goal}%0A%0APlease help me book my trial.`;
+      window.open(`https://wa.me/918698555355?text=${message}`, '_blank', 'noopener');
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const image = item.querySelector('img');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.textContent = item.dataset.caption;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
